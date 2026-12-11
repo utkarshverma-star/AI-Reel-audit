@@ -1723,6 +1723,7 @@ def process_single_reel(video_path, product, pdf_folder):
     platform = "Instagram"
     upload_date = datetime.date.today().strftime("%d.%m.%Y")
     output_pdf = f"{shortcode}.pdf"
+    print(f"DEBUG: product={product}, campaign={campaign}")
 
     # Create PDF subfolder if it doesn't exist
     subfolder_path = os.path.normpath(os.path.join(pdf_folder, product))
@@ -1905,6 +1906,7 @@ def process_single_reel(video_path, product, pdf_folder):
         )
 
         print(f"Generating PDF at {output_path}...")
+        print(f"DEBUG: campaign={campaign}, output_path={output_path}")
         generate_checklist_pdf(
             output_path=output_path,
             influencer=influencer,
