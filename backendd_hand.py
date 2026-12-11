@@ -158,7 +158,8 @@ class BackendHandler:
 
             # Normalize brand name
             normalized_product = self.normalize_brand_name(product)
-            print(f"Normalized product name: {normalized_product}")
+            # print(f"Normalized product name: {normalized_product}")
+            print(f"DEBUG: Input product={product}, Normalized product={normalized_product}")
 
             # Extract shortcode and check if PDF already exists
             shortcode = extract_shortcode(url)
