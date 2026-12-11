@@ -183,11 +183,29 @@ class BackendHandler:
                 }
 
             # Process the downloaded reel using moderator.py
+            print(f"Calling process_single_reel with: video_path={video_path}, product={normalized_product}, pdf_folder={self.pdf_output_dir}")
             result = process_single_reel(video_path, normalized_product, self.pdf_output_dir)
 
             # Get PDF path
             shortcode = extract_shortcode(url)
             pdf_path = os.path.normpath(os.path.join(self.pdf_output_dir, normalized_product, f"{shortcode}.pdf"))
+
+            print(f"Expected PDF path: {pdf_path}")
+            print(f"PDF exists: {os.path.exists(pdf_path)}")
+            print(f"Process result: {result}")
+
+            # Also check if PDF exists in any subfolder (debugging)
+            if os.path.exists(self.pdf_output_dir):
+                print(f"Checking subfolders in {self.pdf_output_dir}:")
+                for item in os.listdir(self.pdf_output_dir):
+                    item_path = os.path.join(self.pdf_output_dir, item)
+                    if os.path.isdir(item_path):
+                        print(f"  Subfolder: {item}")
+                        pdf_check = os.path.join(item_path, f"{shortcode}.pdf")
+                        if os.path.exists(pdf_check):
+                            print(f"  Found PDF at: {pdf_check}")
+                            pdf_path = pdf_check
+                            break
 
             if result and os.path.exists(pdf_path):
                 return {
@@ -199,7 +217,7 @@ class BackendHandler:
                 return {
                     "success": False,
                     "pdf_path": None,
-                    "message": "Processing completed but PDF not found"
+                    "message": f"Processing completed but PDF not found. Expected: {pdf_path}"
                 }
 
         except Exception as e:
