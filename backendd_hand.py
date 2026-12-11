@@ -208,10 +208,12 @@ class BackendHandler:
                             break
 
             if result and os.path.exists(pdf_path):
+                # Convert to proper Windows path for display
+                display_path = pdf_path.replace('/', os.sep)
                 return {
                     "success": True,
                     "pdf_path": pdf_path,
-                    "message": f"Successfully processed Instagram URL. PDF generated at {pdf_path}"
+                    "message": f"Successfully processed Instagram URL. PDF generated at {display_path}"
                 }
             else:
                 return {
