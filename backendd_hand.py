@@ -199,7 +199,9 @@ class BackendHandler:
 
             # Process the downloaded reel using moderator.py
             print(f"Calling process_single_reel with: video_path={video_path}, product={normalized_product}, pdf_folder={self.pdf_output_dir}")
-            result = process_single_reel(video_path, normalized_product, self.pdf_output_dir)
+            # result = process_single_reel(video_path, normalized_product, self.pdf_output_dir)
+            normalized_pdf_folder = os.path.normpath(self.pdf_output_dir)
+            result = process_single_reel(video_path, normalized_product, normalized_pdf_folder)
 
             # Get PDF path
             shortcode = extract_shortcode(url)
@@ -224,7 +226,8 @@ class BackendHandler:
 
             if result and os.path.exists(pdf_path):
                 # Convert to proper Windows path for display
-                display_path = pdf_path.replace('/', os.sep)
+                # display_path = os.path.normpath(pdf_path)
+                display_path = os.path.normpath(pdf_path).replace('/', '\\')
                 return {
                     "success": True,
                     "pdf_path": pdf_path,
